@@ -5,14 +5,22 @@
   <title>Exercise Library — RealmOX</title><link rel="stylesheet" href="assets/style.css">
   <style>
     .filters { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; margin:24px 0; }
-    .exercise-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
-    .exercise-card { background:linear-gradient(180deg,var(--card-2),var(--card)); border:1px solid var(--border); border-radius:16px; padding:20px; }
+    .exercise-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:18px; align-items:stretch; }
+    .exercise-card { overflow:hidden; background:linear-gradient(155deg,rgba(21,31,24,.98),rgba(10,13,11,.98)); border:1px solid var(--border); border-radius:20px; box-shadow:0 14px 36px rgba(0,0,0,.18); transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease; }
+    .exercise-card:hover { transform:translateY(-5px); border-color:rgba(114,255,145,.4); box-shadow:0 22px 48px rgba(0,0,0,.3),0 0 28px rgba(114,255,145,.07); }
+    .exercise-art { position:relative; display:grid; place-items:center; min-height:205px; overflow:hidden; background:radial-gradient(ellipse at 50% 78%,rgba(99,255,131,.15),transparent 58%),linear-gradient(145deg,#121b15,#080b09 70%); border-bottom:1px solid rgba(255,255,255,.07); }
+    .exercise-art::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,transparent 68%,rgba(7,10,8,.32)); }
+    .exercise-art img { display:block; width:100%; height:220px; object-fit:contain; padding:12px 22px 4px; filter:drop-shadow(0 13px 18px rgba(0,0,0,.32)); transition:transform .3s ease; }
+    .exercise-card:hover .exercise-art img { transform:scale(1.045); }
+    .exercise-art-fallback { color:var(--accent); font-size:3.5rem; font-weight:800; letter-spacing:-.08em; text-shadow:0 0 34px rgba(114,255,145,.25); }
+    .exercise-copy { padding:18px 20px 20px; }
     .exercise-card h2 { margin:0 0 8px; font-size:1.2rem; }
     .tags { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
     .tag { background:#101612; border:1px solid var(--border); color:var(--muted); border-radius:999px; padding:3px 9px; font-size:.82rem; }
-    details { margin-top:14px; } details summary { cursor:pointer; color:var(--accent); }
+    details { margin-top:14px; padding-top:12px; border-top:1px solid var(--border); } details summary { cursor:pointer; color:var(--accent); font-weight:650; } details ol { padding-left:20px; color:var(--muted); } details li { padding:3px 0; }
     .empty { padding:20px; border:1px solid var(--border); border-radius:12px; }
-    @media(max-width:700px) { .filters { grid-template-columns:1fr; } }
+    @media(max-width:700px) { .filters { grid-template-columns:1fr; } .exercise-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:13px; } .exercise-art { min-height:185px; } .exercise-art img { height:200px; } }
+    @media(prefers-reduced-motion:reduce) { .exercise-card,.exercise-art img { transition:none; } .exercise-card:hover,.exercise-card:hover .exercise-art img { transform:none; } }
   </style>
 </head>
 <body>
@@ -41,21 +49,29 @@
   function option(select, value) { const item = document.createElement('option'); item.value = value; item.textContent = label(value); select.append(item); }
   function card(exercise) {
     const article = document.createElement('article'); article.className = 'exercise-card';
-    const heading = document.createElement('h2'); heading.textContent = exercise.exercise_name || 'Exercise'; article.append(heading);
-    const description = document.createElement('p'); description.textContent = exercise.description || ''; article.append(description);
+    const art = document.createElement('div'); art.className = 'exercise-art'; art.setAttribute('aria-hidden', 'true');
+    const image = document.createElement('img'); image.src = `assets/exercises/${encodeURIComponent(exercise.exercise_id)}.png`; image.alt = ''; image.loading = 'lazy'; image.decoding = 'async';
+    const fallback = document.createElement('span'); fallback.className = 'exercise-art-fallback'; fallback.textContent = 'R'; fallback.hidden = true;
+    image.addEventListener('error', () => { image.hidden = true; fallback.hidden = false; }, { once: true });
+    art.append(image, fallback); article.append(art);
+    const copy = document.createElement('div'); copy.className = 'exercise-copy';
+    const heading = document.createElement('h2'); heading.textContent = exercise.exercise_name || 'Exercise';
+    copy.append(heading);
+    const description = document.createElement('p'); description.textContent = exercise.description || ''; copy.append(description);
     const tags = document.createElement('div'); tags.className = 'tags';
     [exercise.body_part, exercise.difficulty, exercise.equipment].filter(Boolean).forEach(value => { const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = label(value); tags.append(tag); });
-    article.append(tags);
+    copy.append(tags);
     const muscles = [...(exercise.primary_muscles || []), ...(exercise.secondary_muscles || [])];
-    if (muscles.length) { const p = document.createElement('p'); p.textContent = `Muscles: ${muscles.map(label).join(', ')}`; article.append(p); }
+    if (muscles.length) { const p = document.createElement('p'); p.textContent = `Muscles: ${muscles.map(label).join(', ')}`; copy.append(p); }
     if (exercise.instructions?.length || exercise.tips?.length) {
       const details = document.createElement('details'); const summary = document.createElement('summary'); summary.textContent = 'Instructions and tips'; details.append(summary);
       for (const [title, values] of [['Instructions', exercise.instructions], ['Tips', exercise.tips]]) if (values?.length) {
         const sub = document.createElement('strong'); sub.textContent = title; details.append(sub);
         const list = document.createElement('ol'); for (const text of values) { const li = document.createElement('li'); li.textContent = text; list.append(li); } details.append(list);
       }
-      article.append(details);
+      copy.append(details);
     }
+    article.append(copy);
     return article;
   }
   function render() {

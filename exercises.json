@@ -1,6 +1,6 @@
 {
   "source": "Nexora Exercise Catalog",
-  "count": 250,
+  "count": 254,
   "exercises": [
     {
       "exercise_id": "ab-wheel-rollout",
@@ -7006,6 +7006,106 @@
         "Keep your torso upright and avoid rocking back and forth.",
         "Drive your elbows high and wide to target the upper back.",
         "Maintain a slight bend in your knees throughout the set."
+      ]
+    },
+    {
+      "exercise_id": "towel-resisted-biceps-curl",
+      "exercise_name": "Towel-Resisted Biceps Curl",
+      "body_part": "upper_arms",
+      "primary_muscles": [
+        "biceps_brachii"
+      ],
+      "secondary_muscles": [
+        "forearm_flexors"
+      ],
+      "equipment": "towel",
+      "difficulty": "beginner",
+      "category": "strength",
+      "description": "A self-resisted curl using a household towel to train the biceps without gym equipment.",
+      "instructions": [
+        "Stand upright and hold both ends of a towel in front of your thighs, palms facing upward.",
+        "Keep one hand low and use it to resist as the other hand curls the towel upward.",
+        "Apply steady resistance through the full movement and keep your upper arm near your side.",
+        "Lower slowly while continuing to resist. Complete repetitions on both arms."
+      ],
+      "tips": [
+        "Use smooth, moderate resistance and keep your wrist straight.",
+        "Stop if you feel pain in your wrist, elbow, or shoulder."
+      ]
+    },
+    {
+      "exercise_id": "backpack-biceps-curl",
+      "exercise_name": "Backpack Biceps Curl",
+      "body_part": "upper_arms",
+      "primary_muscles": [
+        "biceps_brachii"
+      ],
+      "secondary_muscles": [
+        "forearm_flexors"
+      ],
+      "equipment": "backpack",
+      "difficulty": "beginner",
+      "category": "strength",
+      "description": "A standing curl using a securely packed backpack as household resistance.",
+      "instructions": [
+        "Use a backpack with secure straps and place only a light, stable load inside.",
+        "Hold a secure handle with your palm facing forward and keep your upper arm close to your side.",
+        "Curl the backpack toward your shoulder without swinging your body.",
+        "Lower it slowly and repeat, then switch arms."
+      ],
+      "tips": [
+        "Check that the handle and contents are secure before each set.",
+        "Start with a light load and stop if you feel joint pain."
+      ]
+    },
+    {
+      "exercise_id": "water-bottle-biceps-curl",
+      "exercise_name": "Water Bottle Biceps Curl",
+      "body_part": "upper_arms",
+      "primary_muscles": [
+        "biceps_brachii"
+      ],
+      "secondary_muscles": [
+        "forearm_flexors"
+      ],
+      "equipment": "water bottle",
+      "difficulty": "beginner",
+      "category": "strength",
+      "description": "A controlled biceps curl using capped water bottles as light household resistance.",
+      "instructions": [
+        "Fill two bottles to a comfortable weight and close the caps tightly.",
+        "Stand tall with one bottle in each hand, arms by your sides, and palms facing forward.",
+        "Curl the bottles toward your shoulders while keeping your elbows close to your body.",
+        "Lower both bottles slowly to the starting position."
+      ],
+      "tips": [
+        "Use bottles that are easy to grip and do not leak.",
+        "Keep the movement controlled instead of swinging the bottles."
+      ]
+    },
+    {
+      "exercise_id": "self-resisted-biceps-hold",
+      "exercise_name": "Self-Resisted Biceps Hold",
+      "body_part": "upper_arms",
+      "primary_muscles": [
+        "biceps_brachii"
+      ],
+      "secondary_muscles": [
+        "forearm_flexors"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": "beginner",
+      "category": "strength",
+      "description": "A stationary biceps isometric using the opposite hand to provide resistance.",
+      "instructions": [
+        "Stand or sit upright and bend one elbow to about 90 degrees with the palm facing upward.",
+        "Place the opposite hand over the working wrist and press downward gently.",
+        "Try to curl the working hand upward while the other hand keeps it still.",
+        "Hold the steady effort, release gradually, and repeat on the other arm."
+      ],
+      "tips": [
+        "Use moderate pressure and keep breathing throughout the hold.",
+        "Do not force the wrist or elbow into a painful position."
       ]
     }
   ]
