@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Exercise Library — RealmOX</title><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css?v=7">
+  <title>Exercise Library — RealmOX</title><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css?v=8">
   <style>
     .filters { display:grid; grid-template-columns:2fr repeat(3,minmax(130px,1fr)); gap:12px; margin:24px 0; }
     .exercise-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:18px; align-items:stretch; }
@@ -28,16 +28,17 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header><div class="container nav"><a class="brand" href="index.html"><span class="logo">R</span>RealmOX</a><nav aria-label="Primary"><a href="index.html">Home</a><a href="exercises.html" class="active" aria-current="page">Exercises</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="referral-rules.html">Referral Rules</a><a href="support.html">Support</a><a href="delete-account.html">Delete Account</a></nav></div></header>
 <main class="content-page" id="main-content"><div class="container">
-  <div class="eyebrow">Training reference</div><h1>Exercise Library</h1>
-  <p class="lead">Browse RealmOX’s exercise catalogue by name, muscle group, difficulty, or equipment. This library is generated from the same catalogue used by the app.</p>
+  <section class="page-hero"><div class="eyebrow">Training reference</div><h1>Exercise Library</h1>
+  <p class="lead">Browse RealmOX’s exercise catalogue by name, muscle group, difficulty, or equipment. This library is generated from the same catalogue used by the app.</p></section>
   <div class="notice"><p>Exercise guidance is general information. Choose a variation that suits your ability and available equipment, and stop if you feel pain or unwell.</p></div>
+  <section class="filters-panel" aria-label="Find exercises"><div class="filters-heading"><div><span class="eyebrow">Explore the catalogue</span><h2>Find your next move</h2></div><p>Search 254 movements and narrow the list to what fits your training today.</p></div>
   <div class="filters">
     <input id="search" type="search" placeholder="Search exercises or muscles" aria-label="Search exercises">
     <select id="body-part" aria-label="Filter by muscle group"><option value="">All muscle groups</option></select>
     <select id="difficulty" aria-label="Filter by difficulty"><option value="">All difficulty levels</option></select>
     <select id="equipment" aria-label="Filter by equipment"><option value="">All equipment</option></select>
   </div>
-  <p id="count" class="meta" aria-live="polite">Loading exercise catalogue…</p>
+  <p id="count" class="meta" aria-live="polite">Loading exercise catalogue…</p></section>
   <div id="library" class="exercise-grid"></div>
   <div class="library-more"><button id="load-more" class="button secondary" type="button" aria-controls="library" hidden>Load more exercises</button></div>
 </div></main>
