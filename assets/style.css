@@ -28,3 +28,4 @@ html{overflow-x:clip}
 select{width:100%;padding:13px 42px 13px 14px;border:1px solid var(--border);border-radius:9px;background-color:#0d120e;background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;color:var(--text);color-scheme:dark;appearance:none;outline:none;font:inherit}
 select:focus{border-color:rgba(202,255,74,.65);box-shadow:0 0 0 3px rgba(202,255,74,.07)}
 select option{background:#0d120e;color:var(--text)}
+@media(max-width:700px){.nav>nav{flex-wrap:wrap;justify-content:flex-start;gap:9px 15px;white-space:normal}.nav>nav a{font-size:.68rem}}

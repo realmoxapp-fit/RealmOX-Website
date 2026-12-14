@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Exercise Library — RealmOX</title><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css?v=6">
+  <title>Exercise Library — RealmOX</title><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css?v=7">
   <style>
     .filters { display:grid; grid-template-columns:2fr repeat(3,minmax(130px,1fr)); gap:12px; margin:24px 0; }
     .exercise-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:18px; align-items:stretch; }
@@ -26,7 +26,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<header><div class="container nav"><a class="brand" href="index.html"><span class="logo">R</span>RealmOX</a><nav><a href="index.html">About</a><a class="active" href="exercises.html">Exercises</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="referral-rules.html">Referral Rules</a><a href="support.html">Support</a><a href="delete-account.html">Delete Account</a></nav></div></header>
+<header><div class="container nav"><a class="brand" href="index.html"><span class="logo">R</span>RealmOX</a><nav aria-label="Primary"><a href="index.html">Home</a><a href="exercises.html" class="active" aria-current="page">Exercises</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="referral-rules.html">Referral Rules</a><a href="support.html">Support</a><a href="delete-account.html">Delete Account</a></nav></div></header>
 <main class="content-page" id="main-content"><div class="container">
   <div class="eyebrow">Training reference</div><h1>Exercise Library</h1>
   <p class="lead">Browse RealmOX’s exercise catalogue by name, muscle group, difficulty, or equipment. This library is generated from the same catalogue used by the app.</p>
@@ -41,7 +41,7 @@
   <div id="library" class="exercise-grid"></div>
   <div class="library-more"><button id="load-more" class="button secondary" type="button" aria-controls="library" hidden>Load more exercises</button></div>
 </div></main>
-<footer><div class="container"><div class="footer-links"><a href="index.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms & Conditions</a><a href="support.html">Support</a></div><p><small>RealmOX · Exercise catalogue</small></p></div></footer>
+<footer><div class="container"><div class="footer-links"><a href="index.html">Home</a><a href="exercises.html">Exercise Library</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="referral-rules.html">Referral Rules</a><a href="support.html">Support</a><a href="delete-account.html">Delete Account</a></div><p><small>RealmOX · Exercise catalogue</small></p></div></footer>
 <script>
   const library = document.querySelector('#library');
   const search = document.querySelector('#search');
