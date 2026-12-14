@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Exercise Library — RealmOX</title><link rel="stylesheet" href="assets/style.css">
+  <title>Exercise Library — RealmOX</title><link rel="stylesheet" href="assets/style.css?v=6">
   <style>
-    .filters { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; margin:24px 0; }
+    .filters { display:grid; grid-template-columns:2fr repeat(3,minmax(130px,1fr)); gap:12px; margin:24px 0; }
     .exercise-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:18px; align-items:stretch; }
     .exercise-card { overflow:hidden; background:linear-gradient(155deg,rgba(21,31,24,.98),rgba(10,13,11,.98)); border:1px solid var(--border); border-radius:20px; box-shadow:0 14px 36px rgba(0,0,0,.18); transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease; }
     .exercise-card:hover { transform:translateY(-5px); border-color:rgba(114,255,145,.4); box-shadow:0 22px 48px rgba(0,0,0,.3),0 0 28px rgba(114,255,145,.07); }
@@ -19,13 +19,15 @@
     .tag { background:#101612; border:1px solid var(--border); color:var(--muted); border-radius:999px; padding:3px 9px; font-size:.82rem; }
     details { margin-top:14px; padding-top:12px; border-top:1px solid var(--border); } details summary { cursor:pointer; color:var(--accent); font-weight:650; } details ol { padding-left:20px; color:var(--muted); } details li { padding:3px 0; }
     .empty { padding:20px; border:1px solid var(--border); border-radius:12px; }
+    .library-more { display:flex; justify-content:center; margin:28px 0 4px; }
     @media(max-width:700px) { .filters { grid-template-columns:1fr; } .exercise-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:13px; } .exercise-art { min-height:185px; } .exercise-art img { height:200px; } }
     @media(prefers-reduced-motion:reduce) { .exercise-card,.exercise-art img { transition:none; } .exercise-card:hover,.exercise-card:hover .exercise-art img { transform:none; } }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header><div class="container nav"><a class="brand" href="index.html"><span class="logo">R</span>RealmOX</a><nav><a href="index.html">About</a><a class="active" href="exercises.html">Exercises</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="referral-rules.html">Referral Rules</a><a href="support.html">Support</a><a href="delete-account.html">Delete Account</a></nav></div></header>
-<main><div class="container">
+<main class="content-page" id="main-content"><div class="container">
   <div class="eyebrow">Training reference</div><h1>Exercise Library</h1>
   <p class="lead">Browse RealmOX’s exercise catalogue by name, muscle group, difficulty, or equipment. This library is generated from the same catalogue used by the app.</p>
   <div class="notice"><p>Exercise guidance is general information. Choose a variation that suits your ability and available equipment, and stop if you feel pain or unwell.</p></div>
@@ -33,9 +35,11 @@
     <input id="search" type="search" placeholder="Search exercises or muscles" aria-label="Search exercises">
     <select id="body-part" aria-label="Filter by muscle group"><option value="">All muscle groups</option></select>
     <select id="difficulty" aria-label="Filter by difficulty"><option value="">All difficulty levels</option></select>
+    <select id="equipment" aria-label="Filter by equipment"><option value="">All equipment</option></select>
   </div>
   <p id="count" class="meta" aria-live="polite">Loading exercise catalogue…</p>
   <div id="library" class="exercise-grid"></div>
+  <div class="library-more"><button id="load-more" class="button secondary" type="button" aria-controls="library" hidden>Load more exercises</button></div>
 </div></main>
 <footer><div class="container"><div class="footer-links"><a href="index.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms & Conditions</a><a href="support.html">Support</a></div><p><small>RealmOX · Exercise catalogue</small></p></div></footer>
 <script>
@@ -43,8 +47,13 @@
   const search = document.querySelector('#search');
   const bodyPart = document.querySelector('#body-part');
   const difficulty = document.querySelector('#difficulty');
+  const equipment = document.querySelector('#equipment');
   const count = document.querySelector('#count');
+  const loadMore = document.querySelector('#load-more');
+  const pageSize = 24;
   let exercises = [];
+  let filteredExercises = [];
+  let visibleCount = pageSize;
   const label = value => String(value || '').replaceAll('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
   function option(select, value) { const item = document.createElement('option'); item.value = value; item.textContent = label(value); select.append(item); }
   function card(exercise) {
@@ -75,21 +84,35 @@
     return article;
   }
   function render() {
+    visibleCount = pageSize;
     const term = search.value.trim().toLowerCase();
-    const filtered = exercises.filter(item => {
+    filteredExercises = exercises.filter(item => {
       const text = [item.exercise_name, item.description, item.equipment, item.body_part, ...(item.primary_muscles || []), ...(item.secondary_muscles || [])].join(' ').toLowerCase();
-      return (!term || text.includes(term)) && (!bodyPart.value || (item.body_part || '').toLowerCase() === bodyPart.value) && (!difficulty.value || (item.difficulty || '').toLowerCase() === difficulty.value);
+      return (!term || text.includes(term)) && (!bodyPart.value || (item.body_part || '').toLowerCase() === bodyPart.value) && (!difficulty.value || (item.difficulty || '').toLowerCase() === difficulty.value) && (!equipment.value || (item.equipment || '').toLowerCase() === equipment.value);
     });
-    count.textContent = `${filtered.length} of ${exercises.length} exercises`;
-    library.replaceChildren(...filtered.map(card));
-    if (!filtered.length) { const message = document.createElement('p'); message.className = 'empty'; message.textContent = 'No exercises match these filters.'; library.append(message); }
+    library.replaceChildren(...filteredExercises.slice(0, visibleCount).map(card));
+    if (!filteredExercises.length) { const message = document.createElement('p'); message.className = 'empty'; message.textContent = 'No exercises match these filters.'; library.append(message); }
+    updateLibraryStatus();
   }
+  function updateLibraryStatus() {
+    const shown = Math.min(visibleCount, filteredExercises.length);
+    count.textContent = `Showing ${shown} of ${filteredExercises.length} matching exercises`;
+    loadMore.hidden = shown >= filteredExercises.length;
+  }
+  loadMore.addEventListener('click', () => {
+    const next = filteredExercises.slice(visibleCount, visibleCount + pageSize);
+    library.append(...next.map(card));
+    visibleCount += next.length;
+    updateLibraryStatus();
+  });
   fetch('exercises.json').then(response => { if (!response.ok) throw new Error('Catalogue unavailable'); return response.json(); }).then(data => {
     exercises = data.exercises || [];
     [...new Set(exercises.map(item => (item.body_part || '').toLowerCase()).filter(Boolean))].sort().forEach(value => option(bodyPart, value));
     [...new Set(exercises.map(item => (item.difficulty || '').toLowerCase()).filter(Boolean))].sort().forEach(value => option(difficulty, value));
+    [...new Set(exercises.map(item => (item.equipment || '').toLowerCase()).filter(Boolean))].sort().forEach(value => option(equipment, value));
     render();
   }).catch(() => { count.textContent = 'The exercise catalogue is temporarily unavailable.'; });
-  [search, bodyPart, difficulty].forEach(control => control.addEventListener('input', render));
+  search.addEventListener('input', render);
+  [bodyPart, difficulty, equipment].forEach(control => control.addEventListener('change', render));
 </script>
 </body></html>

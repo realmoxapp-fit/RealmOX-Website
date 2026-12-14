@@ -1,6 +1,6 @@
 # RealmOX Public Website
 
-This folder is a static public website intended for GitHub Pages. It contains:
+This repository contains the static RealmOX public website and is intended to be published with GitHub Pages. It contains:
 
 - About / app information
 - Data-driven, searchable Exercise Library (`exercises.html` and `exercises.json`)
@@ -13,9 +13,7 @@ This folder is a static public website intended for GitHub Pages. It contains:
 
 ## GitHub Pages
 
-Create a **separate GitHub repository** for this website. Do not push the main RealmOX app repository unless you explicitly choose to do so.
-
-Upload the contents of this `website` folder to the website repository and enable **GitHub Pages** from the repository's Pages settings.
+The website is maintained in the separate `RealmOX-Website` repository. Publish the repository root from the `main` branch in the repository's Pages settings. Keep the exercise illustrations in `assets/exercises/`; the library loads them by exercise ID.
 
 After GitHub gives you the Pages URL, configure the Cloud Run backend CORS allow-list with that exact origin, for example:
 
